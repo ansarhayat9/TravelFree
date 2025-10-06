@@ -1,3 +1,14 @@
+<img width="1351" height="649" alt="image" src="https://github.com/user-attachments/assets/fba684b2-a967-4cc2-896b-5ab595133609" />
+
+<img width="1366" height="643" alt="image" src="https://github.com/user-attachments/assets/b323a0c2-ca75-42bb-88e5-0005acb9bf4d" />
+
+<img width="1350" height="647" alt="image" src="https://github.com/user-attachments/assets/d0a0bdec-3596-4912-b29b-5ae4a6b992f1" />
+
+<img width="1352" height="641" alt="image" src="https://github.com/user-attachments/assets/07a7e3cd-31bd-4b1e-a14c-2b8cd63b7383" />
+
+<img width="1351" height="645" alt="image" src="https://github.com/user-attachments/assets/c79eeba6-7899-41bb-9de1-e407e07768f0" />
+
+<img width="1346" height="566" alt="image" src="https://github.com/user-attachments/assets/1ded1fd7-55ff-4530-8842-aa78850dd8f5" />
 
 # Step 1: Clone the repository using the project's Git URL.
 git clone <YOUR_GIT_URL>
