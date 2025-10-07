@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Futuristic neon-inspired palette */
+    --background: 240 15% 8%;
+    --foreground: 180 100% 95%;
+
+    --card: 240 20% 12%;
+    --card-foreground: 180 100% 95%;
+
+    --popover: 240 20% 12%;
+    --popover-foreground: 180 100% 95%;
+
+    /* Cyan neon primary */
+    --primary: 180 100% 50%;
+    --primary-foreground: 240 20% 10%;
+    --primary-glow: 180 100% 60%;
+
+    /* Purple neon secondary */
+    --secondary: 280 80% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 15% 18%;
+    --muted-foreground: 180 20% 60%;
+
+    /* Pink neon accent */
+    --accent: 320 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 20% 20%;
+    --input: 240 20% 15%;
+    --ring: 180 100% 50%;
+
+    --radius: 1rem;
+
+    /* Neon Gradients */
+    --gradient-neon: linear-gradient(135deg, hsl(180 100% 50%), hsl(280 80% 60%), hsl(320 100% 60%));
+    --gradient-cyber: linear-gradient(180deg, hsl(240 15% 8%), hsl(240 20% 12%), hsl(240 15% 8%));
+    --gradient-glow: linear-gradient(90deg, hsl(180 100% 50% / 0.2), hsl(280 80% 60% / 0.2), hsl(320 100% 60% / 0.2));
+
+    /* Neon Shadows */
+    --shadow-neon-cyan: 0 0 20px hsl(180 100% 50% / 0.5), 0 0 40px hsl(180 100% 50% / 0.3);
+    --shadow-neon-purple: 0 0 20px hsl(280 80% 60% / 0.5), 0 0 40px hsl(280 80% 60% / 0.3);
+    --shadow-neon-pink: 0 0 20px hsl(320 100% 60% / 0.5), 0 0 40px hsl(320 100% 60% / 0.3);
+    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+
+    --sidebar-background: 30 20% 96%;
+    --sidebar-foreground: 20 15% 20%;
+    --sidebar-primary: 15 65% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 30 20% 92%;
+    --sidebar-accent-foreground: 20 15% 20%;
+    --sidebar-border: 30 15% 88%;
+    --sidebar-ring: 15 65% 55%;
+  }
+
+  .dark {
+    --background: 240 15% 8%;
+    --foreground: 180 100% 95%;
+
+    --card: 240 20% 12%;
+    --card-foreground: 180 100% 95%;
+
+    --popover: 240 20% 12%;
+    --popover-foreground: 180 100% 95%;
+
+    --primary: 180 100% 50%;
+    --primary-foreground: 240 20% 10%;
+    --primary-glow: 180 100% 60%;
+
+    --secondary: 280 80% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 15% 18%;
+    --muted-foreground: 180 20% 60%;
+
+    --accent: 320 100% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 20% 20%;
+    --input: 240 20% 15%;
+    --ring: 180 100% 50%;
+
+    --gradient-neon: linear-gradient(135deg, hsl(180 100% 50%), hsl(280 80% 60%), hsl(320 100% 60%));
+    --gradient-cyber: linear-gradient(180deg, hsl(240 15% 8%), hsl(240 20% 12%), hsl(240 15% 8%));
+    
+    --shadow-neon-cyan: 0 0 20px hsl(180 100% 50% / 0.5), 0 0 40px hsl(180 100% 50% / 0.3);
+    --shadow-neon-purple: 0 0 20px hsl(280 80% 60% / 0.5), 0 0 40px hsl(280 80% 60% / 0.3);
+
+    --sidebar-background: 20 18% 12%;
+    --sidebar-foreground: 30 20% 90%;
+    --sidebar-primary: 15 70% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 20 15% 20%;
+    --sidebar-accent-foreground: 30 20% 90%;
+    --sidebar-border: 20 15% 22%;
+    --sidebar-ring: 15 70% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: linear-gradient(135deg, hsl(240 15% 8%), hsl(240 20% 12%), hsl(240 15% 8%));
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/30 backdrop-blur-xl border border-primary/20;
+  }
+  
+  .glass-strong {
+    @apply bg-card/50 backdrop-blur-2xl border border-primary/30;
+  }
+  
+  .neon-border {
+    @apply border-2 border-primary shadow-[0_0_10px_hsl(var(--primary)/0.5)];
+  }
+  
+  .neon-text {
+    @apply text-primary drop-shadow-[0_0_10px_hsl(var(--primary)/0.8)];
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-[0_0_20px_hsl(var(--primary)/0.6)];
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 10px hsl(var(--primary) / 0.3), 0 0 20px hsl(var(--primary) / 0.2);
+    }
+    to {
+      box-shadow: 0 0 20px hsl(var(--primary) / 0.6), 0 0 30px hsl(var(--primary) / 0.4);
+    }
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
